@@ -141,11 +141,6 @@ python -m pytest -q
 
 ## 👥 Integrantes
 
-<!-- Preencha com os nomes completos do grupo -->
-- Nome Completo 1 — RM00000
-- Nome Completo 2 — RM00000
-- Nome Completo 3 — RM00000
-
----
-
-🤖 Desenvolvido com apoio do [Claude Code](https://claude.com/claude-code).
+- Gabriel Freitas (BG)  — RM 572943
+- Giovanni Merlotti Lima — RM573721
+- Sergio Augusto — RM 570184
