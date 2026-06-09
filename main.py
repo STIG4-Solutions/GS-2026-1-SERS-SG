@@ -25,10 +25,15 @@ def run_live(cycles: int, delay: float, seed=None, scenario=False):
     eng = MissionEngine(seed=seed, start_battery=start_battery)
     with Live(console=console, refresh_per_second=8, screen=False) as live:
         for i in range(cycles):
+            headline = headline_style = None
             if scenario:
                 _inject_scenario(eng, i)
+                headline, headline_style = _scenario_headline(i)
             snap, alerts, decision = eng.step()
-            live.update(build_panel(snap, alerts, decision))
+            if headline:
+                live.update(build_panel(snap, alerts, decision, headline, headline_style))
+            else:
+                live.update(build_panel(snap, alerts, decision))
             time.sleep(delay)
     return eng
 
@@ -42,6 +47,22 @@ def _inject_scenario(eng: MissionEngine, i: int):
         eng.sim.force(signal_pct=5.0)           # perda de comunicação
     if 11 <= i <= 13:
         eng.sim.force(hull_temp_c=63.0)         # superaquecimento
+
+
+def _scenario_headline(i: int):
+    """Letreiro de fase exibido no painel durante o cenário — torna o vídeo
+    autoexplicativo sem narração nem legendas."""
+    if i <= 6:
+        return ("FASE 1 · ECLIPSE — sem geração solar, a missão vive das baterias",
+                "bold black on cyan")
+    if i <= 10:
+        return ("FASE 2 · ENERGIA BAIXA — modo economia preserva os módulos vitais",
+                "bold black on yellow")
+    if i <= 14:
+        return ("FASE 3 · CRISE — bateria crítica + perda de sinal + superaquecimento",
+                "bold white on red")
+    return ("FASE 4 · RECUPERAÇÃO — o sol retorna, recarrega e religa os módulos",
+            "bold black on green")
 
 
 def run_report(cycles: int, seed=7):

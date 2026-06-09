@@ -1,78 +1,91 @@
-# 🎬 Roteiro do Vídeo — HÉLIOS (≤ 3 min, SEM narração)
+# 🎬 Roteiro do Vídeo — HÉLIOS (≤ 3 min · SEM narração e SEM legendas)
 
-Vídeo **silencioso**: apenas a tela do app rodando + **legendas/cartelas de texto**.
-As legendas contam a história — você não precisa falar nada. Duração-alvo: **~2:40**
-(margem segura sob 3:00).
+**Conceito:** apenas **gravação de tela** do app rodando. Nada de voz, nada de legenda
+sobreposta. O próprio aplicativo se explica: ele exibe um **letreiro de FASE** no topo do
+painel e os blocos **Alertas** e **Decisões Automatizadas** mostram frases em português
+descrevendo o que está acontecendo. Você só grava e sobe. Duração-alvo: **~2:40**.
 
----
-
-## 0. Preparação (antes de gravar)
-
-**Terminal:** abra o **Windows Terminal** maximizado. Aumente a fonte com `Ctrl` + `+`
-até o painel preencher bem a tela (deixe a janela larga, ~100 colunas, para o painel não
-quebrar). Use tema **escuro** — as cores dos alertas ficam ótimas.
-
-**Gravar a tela (grátis):** `Win` + `G` (Xbox Game Bar) e botão gravar, **ou** **OBS Studio**.
-
-**Legendas/cartelas (grátis, sem áudio):** **CapCut** ou **DaVinci Resolve**. Você só
-adiciona **caixas de texto** sobre o vídeo nos momentos indicados. Opcional: uma **trilha
-instrumental** suave para o vídeo não ficar mudo.
-
-**Pacing:** grave o cenário com `--delay 3` para dar tempo de ler cada estado.
+> Para o vídeo ficar legível sem palavras, o app tem um **banner de fase** que só aparece
+> no modo `scenario` (Eclipse → Energia baixa → Crise → Recuperação). É parte da interface
+> do programa — não é legenda de vídeo.
 
 ---
 
-## 1. Storyboard (cena a cena)
+## ⚙️ Preparação (antes de gravar)
 
-| # | Tempo | Tela | Legenda / cartela (texto na tela) |
-|---|-------|------|------------------------------------|
-| 1 | 0:00–0:12 | **Cartela** (fundo escuro, só texto) | **HÉLIOS**<br>Monitoramento Energético de Missão Espacial Sustentável<br><sub>Global Solution 2026.1 · Energias Renováveis e Sustentáveis · Turma 1CC</sub> |
-| 2 | 0:12–0:24 | **Cartela** (texto) | A nave vive de **energia solar** + baterias.<br>No **eclipse**, sem sol, depende da carga armazenada.<br>O HÉLIOS monitora e **decide sozinho** como preservar energia. |
-| 3 | 0:24–0:42 | `python main.py --mode live` (deixe ~5 ciclos) | **Painel de Controle ao vivo** → Telemetria · Módulos · Alertas · Decisões<br>Repare no **Índice de Sustentabilidade** e na **previsão da bateria (IA)** |
-| 4 | 0:42–0:50 | **Cartela** de transição | Agora um **cenário de crise**:<br>eclipse prolongado + falha de comunicação + superaquecimento |
-| 5 | 0:50–2:05 | `python main.py --mode scenario --delay 3` (até o fim) | _legendas sincronizadas aos eventos — ver Seção 2_ |
-| 6 | 2:05–2:25 | `python main.py --mode report` e abra `output/bateria.png` e `output/energia.png` | **Análise da missão** → A bateria em "V": o sistema **detectou, agiu e recuperou** |
-| 7 | 2:25–2:40 | **Cartela de encerramento** (texto) | **Inovação:** IA de anomalias + previsão de bateria + decisão automatizada<br>**Técnica:** arquitetura modular + 25 testes automatizados<br>Integrantes: _(seus nomes / RMs)_ |
-
----
-
-## 2. Legendas sincronizadas ao modo `scenario` (cena 5)
-
-Com `--delay 3`, cada ciclo dura ~3s. Coloque a legenda **quando o evento aparecer no
-painel** (o número do **Ciclo** fica no topo). Não precisa cravar o segundo — ancore pelo
-que está visível na tela.
-
-| Quando aparecer no painel… | Legenda |
-|-----------------------------|---------|
-| **Ciclo 0–6** — Geração solar `0 W`, bateria descendo, Modo **Normal** | 🌑 **Eclipse:** geração solar zerada — a missão consome a bateria |
-| **Ciclo 7** — Bateria ~30%, alerta **ATENÇÃO** e "Laboratório Científico → DESLIGADO" | ⚠️ Carga baixa → **decisão automática**: corta a carga não-essencial (Laboratório) |
-| **Ciclo 8–10** — alerta **CRÍTICO** de Comunicação (sinal 5%) | 📡 **Perda de comunicação** → aciona a antena reserva |
-| **Ciclo 11–13** — **CRÍTICO** Temperatura 63°C + "Previsão bateria ~min" | 🔥 **Superaquecimento** + 🔋 a **IA prevê** o esgotamento da bateria |
-| **Ciclo 12** (pico) — Sustentabilidade baixíssima, vários alertas | 🚨 Pico da crise: módulos **vitais ONLINE**, energia preservada para o essencial |
-| **Ciclo 15** — Geração solar volta (~580 W), Modo volta a **Normal**, Laboratório **ONLINE** | ☀️ **Sol retorna** → recarrega e **religa o módulo sozinho** (volta ao Normal) |
-| **Ciclos finais** — bateria subindo, sem alertas | ✅ Missão estabilizada com **energia 100% renovável** |
-
-> O cenário é **determinístico** (`--seed 7`): roda igual toda vez, então você pode
-> regravar quantas vezes quiser que os eventos caem sempre nos mesmos ciclos.
+1. **Windows Terminal maximizado**, tema **escuro**, fonte grande (`Ctrl` + `+` até o painel
+   preencher a tela). Largura ≥ **95 colunas** para o painel não quebrar linha.
+2. Pré-gere os gráficos **uma vez** (para a pasta `output/` já existir):
+   `python main.py --mode report`
+3. Deixe o **README.md aberto** numa aba do editor (ou a página do GitHub).
+4. Gravador de tela grátis: **`Win` + `G`** (Xbox Game Bar) ou **OBS Studio**. 1080p.
+5. **Sem edição obrigatória.** Se quiser, no fim só corte as pontas. (Opcional: uma trilha
+   instrumental suave para não ficar 100% mudo — mas não é necessário.)
 
 ---
 
-## 3. Checklist antes de publicar
+## 🎞️ Sequência de cenas (grave nesta ordem, em uma tomada só)
 
-- [ ] Duração **≤ 3:00**.
-- [ ] Mostra: painel ao vivo, **alertas**, **decisão automática** e **recuperação**.
-- [ ] Mostra os **gráficos** (`output/`).
-- [ ] Cartela final com os **nomes dos integrantes**.
-- [ ] Subir no YouTube como **"Não listado"**.
-- [ ] Colar o link no arquivo `.txt` de entrega.
+### CENA 1 — O que é o projeto · 0:00 – 0:18
+Mostre na tela o **topo do README**: o título *"HÉLIOS — Monitoramento Energético de
+Missão Espacial Sustentável"* e a seção **"🌱 Aderência ao tema"**. Role devagar até a
+tabela **"Requisitos técnicos atendidos"**.
+→ *Sem dizer nada, o leitor entende o tema (energia renovável) e o escopo.*
+
+### CENA 2 — Código testado · 0:18 – 0:30
+No terminal, rode: `python -m pytest -q`
+Deixe **`26 passed`** visível por ~3 segundos.
+→ *Mostra organização e qualidade técnica.*
+
+### CENA 3 — A missão entra em crise (o coração do vídeo) · 0:30 – 2:05
+Rode: `python main.py --mode scenario --delay 3`
+
+O painel se atualiza sozinho. **Não toque em nada** — apenas deixe rodar até o fim (~24
+ciclos × 3s ≈ 70s). O letreiro de FASE no topo guia o espectador. O que vai aparecer:
+
+| O letreiro mostra… | O que se vê no painel (sem precisar explicar) |
+|---|---|
+| **FASE 1 · ECLIPSE** *(azul)* | Geração solar **0 W**, **Balanço negativo**, a barra da **Bateria encolhe** ciclo a ciclo. A **Previsão (IA)** estima os minutos até o nível crítico. |
+| **FASE 2 · ENERGIA BAIXA** *(amarelo)* | Alerta **ATENÇÃO**, o **Modo** vira **"Economia de Energia"** e o **Laboratório Científico** fica **DESLIGADO** — os vitais seguem **ONLINE**. |
+| **FASE 3 · CRISE** *(vermelho)* | Alertas **CRÍTICO** de Comunicação (sinal perdido) e Temperatura (superaquecimento); o bloco **Decisões Automatizadas** lista as respostas (antena reserva, priorizar Controle Térmico). |
+| **FASE 4 · RECUPERAÇÃO** *(verde)* | A **Geração solar volta**, a **Bateria sobe**, o **Modo volta a "Normal"** e o **Laboratório Científico religa sozinho**. |
+
+→ *Os quatro requisitos do desafio aparecem ao vivo: monitoramento, alertas, decisão
+automatizada e visualização — tudo amarrado à gestão de energia renovável.*
+
+### CENA 4 — Análise dos dados · 2:05 – 2:35
+Abra as imagens da pasta **`output/`**:
+- **`bateria.png`** — a crise em formato de **"V"** com as linhas de Atenção (30%) e
+  Crítico (15%): o sistema detectou, agiu e **recuperou**.
+- **`energia.png`** — **geração solar (renovável) × consumo** ao longo da missão.
+
+Deixe ~12s em cada imagem.
+
+### CENA 5 — Fecho · 2:35 – 2:50
+Volte ao README na tabela **"📊 Mapa dos critérios de avaliação"** (Técnica / Inovação /
+Usabilidade) e segure a imagem por alguns segundos. Fim.
 
 ---
 
-## 4. Comandos usados no vídeo (cola rápida)
+## ✅ Tudo que precisa aparecer na tela (exigências do desafio)
+- [ ] **Monitoramento** (temperatura, comunicação, energia, status dos módulos) → painel
+- [ ] **Alertas** automáticos coloridos (ATENÇÃO/CRÍTICO) → Fases 2–3
+- [ ] **Decisão automatizada** (modo economia, módulo desligado e religado) → Fases 2–4
+- [ ] **Visualização** clara (painel ao vivo + gráficos) → Cenas 3–4
+- [ ] **Aderência ao tema** (energia renovável / sustentabilidade) → Cenas 1, 4
 
+## 🔁 Reprodutível
+O cenário usa `--seed 7` e é **determinístico**: roda igual toda vez. Pode regravar quantas
+vezes quiser que os eventos caem sempre nos mesmos ciclos.
+
+## 🧾 Comandos do vídeo (cola rápida)
 ```bash
-pip install -r requirements.txt          # uma vez
-python main.py --mode live               # cena 3 (painel ao vivo)
-python main.py --mode scenario --delay 3 # cena 5 (crise, ritmo de leitura)
-python main.py --mode report             # cena 6 (gera output/*.png)
+python main.py --mode report                 # rodar ANTES (gera output/*.png)
+python -m pytest -q                          # Cena 2  → 26 passed
+python main.py --mode scenario --delay 3     # Cena 3  → crise + recuperação
 ```
+
+## 📌 Depois de gravar
+- [ ] Confirmar duração **≤ 3:00**.
+- [ ] Subir no **YouTube como "Não listado"**.
+- [ ] Colar o link no arquivo **`.txt`** de entrega (com nomes/RMs + link do GitHub).

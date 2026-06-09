@@ -15,7 +15,8 @@ def _bar(pct: float, width: int = 20) -> str:
     return "█" * filled + "░" * (width - filled)
 
 
-def build_panel(snapshot: Snapshot, alerts: list[Alert], decision: Decision):
+def build_panel(snapshot: Snapshot, alerts: list[Alert], decision: Decision,
+                headline: str | None = None, headline_style: str = "bold cyan"):
     # Telemetria geral
     overview = Table.grid(padding=(0, 2))
     overview.add_column(justify="right", style="bold")
@@ -60,11 +61,14 @@ def build_panel(snapshot: Snapshot, alerts: list[Alert], decision: Decision):
     else:
         actions_block = Text("Nenhuma ação automática necessária", style="dim")
 
-    body = Group(
+    blocks = []
+    if headline:
+        blocks.append(Panel(Text(headline, style=headline_style, justify="center")))
+    blocks += [
         Panel(overview, title="Telemetria"),
         mtable,
         Panel(alerts_block, title="Alertas"),
         Panel(actions_block, title="Decisões Automatizadas"),
-    )
-    return Panel(body, title="HÉLIOS · Controle de Missão Espacial Sustentável",
+    ]
+    return Panel(Group(*blocks), title="HÉLIOS · Controle de Missão Espacial Sustentável",
                  border_style="blue")
